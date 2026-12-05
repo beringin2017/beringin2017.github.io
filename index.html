@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan SKD CPNS 2026 dengan 110 soal TWK, TIU, dan TKP, simulasi 100 menit, serta pembahasan setiap soal.">
+  <meta name="theme-color" content="#123e35">
+  <title>Latihan SKD CPNS 2026</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./questions.js" defer></script>
+  <script src="./figures.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <button id="home-link" class="brand" type="button">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Latihan SKD <strong>2026</strong></span>
+      </button>
+      <button id="guide-button" class="button quiet small" type="button"><span class="help-icon" aria-hidden="true">?</span> Panduan</button>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section id="home-view">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">SELEKSI KOMPETENSI DASAR</p>
+          <h1 id="home-title" tabindex="-1">Latihan SKD<br>CPNS <em>2026</em></h1>
+          <p class="hero-description">Kerjakan simulasi penuh atau latih satu subtes. Lihat nilai dan pembahasan setiap soal setelah selesai.</p>
+          <div class="hero-actions">
+            <button id="start-full" class="button primary" type="button">Mulai simulasi</button>
+            <button id="switch-full" class="button hero-secondary" type="button" hidden>Mulai simulasi penuh</button>
+            <button id="last-result" class="button hero-secondary" type="button" hidden>Hasil terakhir</button>
+          </div>
+          <p id="resume-info" class="resume-info" hidden></p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-orbit orbit-three"></div>
+          <div class="paper paper-back"></div>
+          <div class="paper paper-front">
+            <div class="paper-header"><span class="paper-logo">✓</span><span class="paper-title"><b>SIMULASI SKD</b><i></i></span><span class="paper-clock"></span></div>
+            <div class="paper-rule"></div>
+            <div class="paper-row"><span></span><i></i><i class="filled"></i><i></i><i></i><i></i></div>
+            <div class="paper-row"><span></span><i></i><i></i><i></i><i class="filled"></i><i></i></div>
+            <div class="paper-row"><span></span><i class="filled"></i><i></i><i></i><i></i><i></i></div>
+            <div class="paper-row"><span></span><i></i><i></i><i class="filled"></i><i></i><i></i></div>
+          </div>
+          <div class="visual-tick">✓</div>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>110</dt><dd>Soal latihan</dd></div>
+          <div><dt>100 <span>menit</span></dt><dd>Durasi simulasi</dd></div>
+          <div><dt>550</dt><dd>Skor maksimum</dd></div>
+        </dl>
+      </div>
+
+      <section class="practice" aria-labelledby="practice-title">
+        <div class="section-heading">
+          <h2 id="practice-title">Latihan per subtes</h2>
+          <p>Fokus pada satu materi tanpa batas waktu.</p>
+        </div>
+        <div id="practice-cards" class="practice-grid"></div>
+      </section>
+    </section>
+
+    <section id="quiz-view" hidden>
+      <div class="view-title quiz-title">
+        <div>
+          <p id="quiz-mode" class="eyebrow"></p>
+          <h1 id="quiz-title" tabindex="-1"></h1>
+        </div>
+        <div id="timer" class="timer" role="timer" aria-label="Sisa waktu" hidden>
+          <span class="clock-icon" aria-hidden="true"></span><span id="timer-value"></span>
+        </div>
+      </div>
+      <div class="quiz-layout">
+        <article class="panel question-panel" aria-labelledby="question-prompt">
+          <div class="question-meta">
+            <span id="question-position"></span>
+            <span id="question-section" class="tag"></span>
+          </div>
+          <h2 id="question-prompt" tabindex="-1"></h2>
+          <img id="question-figure" class="question-figure" hidden>
+          <fieldset id="answer-fieldset" class="options-fieldset">
+            <legend class="sr-only">Pilihan jawaban</legend>
+            <div id="question-options" class="options"></div>
+          </fieldset>
+          <div id="answer-review" class="answer-review" hidden></div>
+          <div class="question-actions">
+            <button id="clear-answer" class="button quiet small" type="button">Hapus jawaban</button>
+            <button id="flag-answer" class="button quiet small" type="button" aria-pressed="false"><span aria-hidden="true">⚐</span> Tandai ragu</button>
+          </div>
+          <div class="question-footer">
+            <button id="previous-question" class="button outlined" type="button">Sebelumnya</button>
+            <button id="next-question" class="button dark" type="button">Berikutnya</button>
+          </div>
+        </article>
+        <aside class="panel navigation-panel" aria-labelledby="navigator-title">
+          <div class="navigator-heading">
+            <h2 id="navigator-title">Navigasi soal</h2>
+            <p id="navigator-progress"></p>
+            <progress id="answer-progress" aria-label="Soal terjawab"></progress>
+          </div>
+          <div id="question-grid" class="question-grid"></div>
+          <div id="navigator-legend" class="navigator-legend"></div>
+          <button id="finish-quiz" class="button dark" type="button">Selesaikan latihan</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="result-view" hidden>
+      <div class="view-title">
+        <div>
+          <p id="result-mode" class="eyebrow"></p>
+          <h1 id="result-title" tabindex="-1">Hasil latihan</h1>
+        </div>
+        <button id="result-home" class="button outlined" type="button">Ke beranda</button>
+      </div>
+      <div class="result-top">
+        <section class="score-summary">
+          <p class="eyebrow">SKOR TOTAL</p>
+          <p class="score-number"><strong id="total-score"></strong><span id="max-score"></span></p>
+          <p id="score-status"></p>
+          <p id="score-detail" class="score-detail"></p>
+        </section>
+        <div id="section-scores" class="section-scores"></div>
+      </div>
+      <section class="panel review-panel" aria-labelledby="review-title">
+        <div class="review-heading">
+          <div><h2 id="review-title">Pembahasan soal</h2><p>Pilih nomor untuk melihat kunci dan pembahasan.</p></div>
+          <label class="review-filter">Tampilkan
+            <select id="review-filter">
+              <option value="all">Semua soal</option>
+              <option value="below">Belum maksimal</option>
+              <option value="blank">Soal kosong</option>
+            </select>
+          </label>
+        </div>
+        <div id="review-list"></div>
+      </section>
+    </section>
+
+    <noscript><p>Aktifkan JavaScript untuk mengerjakan soal dan melihat hasil latihan.</p></noscript>
+  </main>
+  <footer class="shell site-footer">
+    <span>Latihan SKD CPNS 2026</span>
+    <span>Paket latihan mandiri · Sumber soal, kunci, dan pembahasan dari PDF Latihan SKD CPNS 2026</span>
+  </footer>
+
+  <dialog id="guide-dialog" class="dialog" aria-labelledby="guide-title">
+    <div class="dialog-heading">
+      <h2 id="guide-title">Panduan latihan</h2>
+      <button class="close-button" type="button" data-close aria-label="Tutup panduan">×</button>
+    </div>
+    <p>Simulasi penuh memuat 110 soal dengan waktu 100 menit. Timer terus berjalan saat Anda meninggalkan halaman. Saat waktu habis, jawaban yang tersimpan dinilai otomatis.</p>
+    <p>Latihan per subtes bisa dikerjakan tanpa timer. Tandai soal yang masih perlu ditinjau dan gunakan navigasi nomor untuk berpindah.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Ambang umum pada paket latihan</caption>
+        <thead><tr><th scope="col">Subtes</th><th scope="col">Soal</th><th scope="col">Maks.</th><th scope="col">Ambang</th></tr></thead>
+        <tbody><tr><th scope="row">TWK</th><td>30</td><td>150</td><td>65</td></tr><tr><th scope="row">TIU</th><td>35</td><td>175</td><td>80</td></tr><tr><th scope="row">TKP</th><td>45</td><td>225</td><td>166</td></tr></tbody>
+      </table>
+    </div>
+    <p>TWK dan TIU memberi 5 poin untuk jawaban benar. Setiap opsi TKP bernilai 1–5 poin sesuai rubrik paket. Soal kosong bernilai 0.</p>
+    <p>Progres dan hasil terakhir tersimpan di browser ini.</p>
+  </dialog>
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="button outlined" value="cancel" autofocus>Batal</button>
+        <button id="confirm-action" class="button dark" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
