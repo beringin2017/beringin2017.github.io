@@ -339,8 +339,10 @@ function expireIfNeeded() {
 function updateTimer() {
   if (expireIfNeeded() || view !== "quiz" || reviewing || !data.active?.deadline) return;
   const seconds = Math.max(0, Math.ceil((data.active.deadline - Date.now()) / 1000));
-  const minutes = Math.floor(seconds / 60);
-  get("timer-value").textContent = String(minutes).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  get("timer-value").textContent = [hours, minutes, seconds % 60]
+    .map((part) => String(part).padStart(2, "0")).join(":");
   get("timer").classList.toggle("urgent", seconds <= 300);
 }
 
