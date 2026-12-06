@@ -2,6 +2,8 @@
 
 {
   const gallery = document.getElementById("photo-strip");
+  const slideshow = gallery.closest(".photo-gallery");
+  const dedication = gallery.closest(".dedication");
   const descriptions = [
     "Potret jarak dekat dengan kacamata hitam",
     "Potret berkacamata dengan kepala miring ke kanan",
@@ -38,18 +40,16 @@
   gallery.replaceChildren(...slides);
   const dots = slides.map(() => document.createElement("i"));
   document.getElementById("photo-dots").replaceChildren(...dots);
-  const count = document.getElementById("photo-count");
   const dialog = document.getElementById("photo-dialog");
   const preview = document.getElementById("photo-preview");
   const position = document.getElementById("photo-position");
   const previous = document.getElementById("photo-previous");
   const next = document.getElementById("photo-next");
-  const toggle = document.getElementById("gallery-toggle");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const slideInterval = 4500;
+  const slideInterval = 2700;
   let inView = false;
   let hovered = false;
-  let paused = reducedMotion.matches;
+  let displayedSlide = -1;
   let timer;
   let active = 0;
 
@@ -60,29 +60,30 @@
 
   function renderPosition() {
     const index = currentSlide();
-    if (Math.abs(gallery.scrollLeft - index * gallery.clientWidth) > 2) return;
-    const first = index * photosPerSlide + 1;
-    const last = Math.min(first + photosPerSlide - 1, cards.length);
-    count.textContent = "Foto " + first + "–" + last + " / " + cards.length;
-    dots.forEach((dot, item) => dot.classList.toggle("active", index === item));
+    if (index === displayedSlide || Math.abs(gallery.scrollLeft - index * gallery.clientWidth) > 2) return;
+    if (displayedSlide >= 0) {
+      slides[displayedSlide].classList.remove("is-active");
+      dots[displayedSlide].classList.remove("active");
+    }
+    displayedSlide = index;
+    slides[index].classList.add("is-active");
+    dots[index].classList.add("active");
   }
 
   function schedule() {
     window.clearTimeout(timer);
-    if (!inView || paused || hovered || document.hidden || dialog.open || gallery.matches(":focus-within")) return;
+    const paused = !inView || reducedMotion.matches || hovered || document.hidden || dialog.open || gallery.matches(":focus-within");
+    slideshow.classList.toggle("is-visible", inView);
+    slideshow.classList.toggle("motion-paused", paused);
+    if (paused) return;
     timer = window.setTimeout(() => {
       const nextSlide = (currentSlide() + 1) % slideCount;
       gallery.scrollTo({
         left: nextSlide * gallery.clientWidth,
-        behavior: reducedMotion.matches || nextSlide === 0 ? "instant" : "smooth"
+        behavior: nextSlide === 0 ? "instant" : "smooth"
       });
       schedule();
     }, slideInterval);
-  }
-
-  function renderPlayback() {
-    toggle.textContent = paused ? "Putar slideshow" : "Jeda slideshow";
-    schedule();
   }
 
   function showPhoto(index) {
@@ -101,19 +102,8 @@
       schedule();
     });
   });
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    paused = !paused;
-    renderPlayback();
-  });
-  reducedMotion.addEventListener("change", (event) => {
-    if (event.matches) paused = true;
-    renderPlayback();
-  });
-  gallery.addEventListener("scroll", () => {
-    renderPosition();
-    schedule();
-  }, { passive: true });
+  reducedMotion.addEventListener("change", schedule);
+  gallery.addEventListener("scroll", renderPosition, { passive: true });
   gallery.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") hovered = true;
     schedule();
@@ -128,7 +118,7 @@
   window.addEventListener("resize", renderPosition);
   dialog.addEventListener("close", schedule);
   renderPosition();
-  renderPlayback();
+  schedule();
 
   previous.addEventListener("click", () => showPhoto(active - 1));
   next.addEventListener("click", () => showPhoto(active + 1));
@@ -144,8 +134,8 @@
     const footerObserver = new IntersectionObserver(([entry]) => {
       inView = entry.intersectionRatio >= .45;
       schedule();
-      if (!inView || gallery.closest(".dedication").classList.contains("is-seen")) return;
-      gallery.closest(".dedication").classList.add("is-seen");
+      if (!inView || dedication.classList.contains("is-seen")) return;
+      dedication.classList.add("is-seen");
       cards.forEach((card) => photoObserver.observe(card));
     }, { threshold: .45 });
     const photoObserver = new IntersectionObserver((entries) => {
