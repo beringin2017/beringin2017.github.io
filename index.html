@@ -2,16 +2,19 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Latihan SKD CPNS 2026 dengan 110 soal TWK, TIU, dan TKP, simulasi 100 menit, serta pembahasan setiap soal.">
+  <meta name="description" content="Latihan SKD CPNS 2026 dengan paket awal dan lanjutan, simulasi 100 menit, serta pembahasan setiap soal.">
   <meta name="theme-color" content="#182449">
   <title>Latihan SKD CPNS 2026</title>
   <link rel="icon" href="./favicon.png?v=2" type="image/png">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=5">
   <script src="./questions.js" defer></script>
   <script src="./figures.js" defer></script>
-  <script src="./app.js?v=2" defer></script>
-  <script src="./gallery.js" defer></script>
+  <script src="./questions-advanced.js?v=1" defer></script>
+  <script src="./profiles.js" defer></script>
+  <script src="./app.js?v=4" defer></script>
+  <script src="./gallery.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten</a>
@@ -21,17 +24,47 @@
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span>Latihan SKD <strong>2026</strong></span>
       </button>
-      <button id="guide-button" class="button quiet small" type="button"><span class="help-icon" aria-hidden="true">?</span> Panduan</button>
+      <div class="topbar-actions">
+        <button id="guide-button" class="button quiet small" type="button"><span class="help-icon" aria-hidden="true">?</span> Panduan</button>
+        <button id="sign-out" class="button outlined small" type="button" hidden>Keluar</button>
+      </div>
     </div>
   </header>
 
   <main id="main" class="shell" tabindex="-1">
-    <section id="home-view">
+    <section id="login-view" class="login-view" aria-labelledby="login-title">
+      <div class="login-intro">
+        <p class="eyebrow">SELEKSI KOMPETENSI DASAR</p>
+        <h1>Latihan SKD<br>CPNS <em>2026</em></h1>
+        <p>Paket Awal dan Paket Lanjutan dengan simulasi 100 menit, pembahasan, dan hasil yang bisa diunduh.</p>
+      </div>
+      <div class="panel login-card">
+        <h2 id="login-title" tabindex="-1">Masuk ke profil latihan</h2>
+        <p id="login-help">Profil ini berlaku di browser ini. Situs tidak memverifikasi identitas. Anda bisa memakai 16 digit contoh untuk latihan.</p>
+        <form id="login-form" aria-describedby="login-help" autocomplete="off">
+          <label for="login-nik">NIK</label>
+          <input id="login-nik" type="password" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" autocomplete="off" placeholder="16 digit" required>
+          <label for="login-birth">Tanggal lahir</label>
+          <input id="login-birth" type="date" min="0001-01-01" autocomplete="off" required>
+          <p id="login-error" role="alert"></p>
+          <button id="sign-in" class="button dark" type="submit">Masuk</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="home-view" hidden>
       <div class="hero">
         <div class="hero-content">
           <p class="eyebrow">SELEKSI KOMPETENSI DASAR</p>
           <h1 id="home-title" tabindex="-1">Latihan SKD<br>CPNS <em>2026</em></h1>
           <p class="hero-description">Kerjakan simulasi penuh atau latih satu subtes. Lihat nilai dan pembahasan setiap soal setelah selesai.</p>
+          <label class="pack-picker" for="pack-select">
+            Paket soal
+            <select id="pack-select">
+              <option value="advanced" selected>Lanjutan · Sulit</option>
+              <option value="original">Paket awal</option>
+            </select>
+          </label>
           <div class="hero-actions">
             <button id="start-full" class="button primary" type="button">Mulai simulasi</button>
             <button id="switch-full" class="button hero-secondary" type="button" hidden>Mulai simulasi penuh</button>
@@ -121,7 +154,10 @@
           <p id="result-mode" class="eyebrow"></p>
           <h1 id="result-title" tabindex="-1">Hasil latihan</h1>
         </div>
-        <button id="result-home" class="button outlined" type="button">Ke beranda</button>
+        <div class="result-actions">
+          <button id="download-result" class="button dark" type="button">Unduh hasil (.txt)</button>
+          <button id="result-home" class="button outlined" type="button">Ke beranda</button>
+        </div>
       </div>
       <div class="result-top">
         <section class="score-summary">
@@ -138,12 +174,15 @@
           <label class="review-filter">Tampilkan
             <select id="review-filter">
               <option value="all">Semua soal</option>
-              <option value="below">Belum maksimal</option>
+              <option value="correct">Soal benar</option>
+              <option value="wrong">Soal salah</option>
               <option value="blank">Soal kosong</option>
+              <option value="partial">Poin sebagian (TKP)</option>
             </select>
           </label>
         </div>
-        <div id="review-list"></div>
+        <div id="result-legend" class="navigator-legend"></div>
+        <div id="review-list" class="result-grid"></div>
       </section>
     </section>
 
@@ -155,7 +194,15 @@
         <span class="dedication-heart" aria-hidden="true">♥</span>
         <p id="dedication-text">Didedikasikan untuk my cayang akoeh <strong>Stevani Simanjuntak.</strong></p>
       </div>
-      <div class="photo-strip" role="group" aria-label="Galeri foto Stevani Simanjuntak">
+      <div class="photo-gallery" role="group" aria-label="Galeri foto Stevani Simanjuntak">
+        <div class="photo-toolbar">
+          <output id="photo-count"><span aria-hidden="true">✧</span> 3 foto</output>
+          <div>
+            <button id="gallery-back" type="button" class="button outlined small" aria-label="Geser galeri ke kiri">Geser kiri</button>
+            <button id="gallery-forward" type="button" class="button outlined small" aria-label="Geser galeri ke kanan">Geser kanan</button>
+          </div>
+        </div>
+        <div class="photo-strip" id="photo-strip">
         <button class="photo-card" type="button" aria-label="Perbesar foto 1 dari 3" aria-haspopup="dialog">
           <img src="./stevani.webp" width="440" height="480" alt="Stevani tersenyum dengan kepala sedikit miring" loading="lazy" decoding="async">
         </button>
@@ -165,7 +212,7 @@
         <button class="photo-card" type="button" aria-label="Perbesar foto 3 dari 3" aria-haspopup="dialog">
           <img src="./stevani-3.webp" width="440" height="480" alt="Stevani berpose dengan bibir mengerucut" loading="lazy" decoding="async">
         </button>
-        <span class="photo-sparkle" aria-hidden="true">✧</span>
+        </div>
       </div>
     </div>
   </footer>
@@ -198,7 +245,9 @@
       </table>
     </div>
     <p>TWK dan TIU memberi 5 poin untuk jawaban benar. Setiap opsi TKP bernilai 1–5 poin sesuai rubrik paket. Soal kosong bernilai 0.</p>
-    <p>Progres dan hasil terakhir tersimpan di browser ini.</p>
+    <p>Progres dan hasil terakhir tersimpan per profil dan per paket di browser ini. Pada hasil TKP, poin 1–4 ditandai sebagai poin sebagian.</p>
+    <p>Browser membuat kode profil dari NIK dan tanggal lahir. NIK dan tanggal lahir yang dimasukkan tidak disimpan atau dikirim ke server.</p>
+    <p><a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener noreferrer">KepmenPANRB No. 674 Tahun 2026</a></p>
   </dialog>
   <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
     <form method="dialog">
