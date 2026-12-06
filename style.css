@@ -256,31 +256,35 @@ label.option:hover { background: #f3f5ff; border-color: #aab7e5; }
 }
 .photo-gallery { min-width: 0; width: 100%; }
 .photo-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem; padding-inline: .55rem; }
-.photo-toolbar output { color: #624871; font-size: .89rem; font-weight: 750; }
-.photo-toolbar > div { display: flex; gap: .4rem; }
+.photo-toolbar #photo-count { color: #624871; font-size: .89rem; font-weight: 750; }
 .photo-toolbar .button { padding-inline: .65rem; font-size: .82rem; }
+.photo-dots { display: flex; justify-content: center; gap: .32rem; align-items: center; }
+.photo-dots i { width: 6px; height: 6px; border-radius: 50%; background: #ccbcd6; }
+.photo-dots .active { background: #755789; }
 .photo-strip {
-  --photo-gap: .55rem;
   position: relative;
   display: flex;
-  align-items: center;
-  gap: var(--photo-gap);
   width: 100%;
-  padding: 1rem .55rem 1.15rem;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: .55rem;
-  scrollbar-width: thin;
-  scrollbar-color: #9e86b5 #f1e8f5;
+  scrollbar-width: none;
+}
+.photo-strip::-webkit-scrollbar { display: none; }
+.photo-slide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(.55rem, 1.7vw, 1rem);
+  flex: 0 0 100%;
+  padding: 1rem .55rem 1.15rem;
+  scroll-snap-align: start;
 }
 .photo-card {
   --tilt: -3deg;
   --lift: .1rem;
   --entry: 22px;
   --delay: .02s;
-  flex: 0 0 calc((100% - 3 * var(--photo-gap)) / 4);
-  scroll-snap-align: start;
   position: relative;
   min-width: 0;
   background: #fff;
@@ -362,7 +366,6 @@ label.option:hover { background: #f3f5ff; border-color: #aab7e5; }
   .dedication { grid-template-columns: 1fr; gap: .7rem; text-align: center; }
   .dedication-copy { justify-items: center; gap: .45rem; }
   .dedication-heart { width: 1.9rem; font-size: .9rem; }
-  .photo-card { flex-basis: calc((100% - 2 * var(--photo-gap)) / 3); }
 }
 @media (max-width: 370px) {
   .topbar-content { gap: .5rem; }

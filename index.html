@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#182449">
   <title>Latihan SKD CPNS 2026</title>
   <link rel="icon" href="./favicon.png?v=2" type="image/png">
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=6">
   <script src="./questions.js" defer></script>
   <script src="./figures.js" defer></script>
   <script src="./questions-advanced.js?v=1" defer></script>
   <script src="./profiles.js" defer></script>
   <script src="./app.js?v=4" defer></script>
-  <script src="./gallery.js?v=2" defer></script>
+  <script src="./gallery.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten</a>
@@ -39,8 +39,8 @@
         <p>Paket Awal dan Paket Lanjutan dengan simulasi 100 menit, pembahasan, dan hasil yang bisa diunduh.</p>
       </div>
       <div class="panel login-card">
-        <h2 id="login-title" tabindex="-1">Masuk ke profil latihan</h2>
-        <p id="login-help">Profil ini berlaku di browser ini. Situs tidak memverifikasi identitas. Anda bisa memakai 16 digit contoh untuk latihan.</p>
+        <h2 id="login-title" tabindex="-1">Login</h2>
+        <p id="login-help">Segala informasi tersimpan di browser ini. Tidak ada informasi apapun yang keluar dari browser ini.</p>
         <form id="login-form" aria-describedby="login-help" autocomplete="off">
           <label for="login-nik">NIK</label>
           <input id="login-nik" type="password" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" autocomplete="off" placeholder="16 digit" required>
@@ -194,25 +194,25 @@
         <span class="dedication-heart" aria-hidden="true">♥</span>
         <p id="dedication-text">Didedikasikan untuk my cayang akoeh <strong>Stevani Simanjuntak.</strong></p>
       </div>
-      <div class="photo-gallery" role="group" aria-label="Galeri foto Stevani Simanjuntak">
+      <div class="photo-gallery" role="region" aria-roledescription="slideshow" aria-label="Galeri foto Stevani Simanjuntak">
         <div class="photo-toolbar">
-          <output id="photo-count"><span aria-hidden="true">✧</span> 3 foto</output>
-          <div>
-            <button id="gallery-back" type="button" class="button outlined small" aria-label="Geser galeri ke kiri">Geser kiri</button>
-            <button id="gallery-forward" type="button" class="button outlined small" aria-label="Geser galeri ke kanan">Geser kanan</button>
-          </div>
+          <span id="photo-count">Foto 1–3</span>
+          <button id="gallery-toggle" type="button" class="button outlined small" aria-controls="photo-strip" hidden>Jeda slideshow</button>
         </div>
         <div class="photo-strip" id="photo-strip">
-        <button class="photo-card" type="button" aria-label="Perbesar foto 1 dari 3" aria-haspopup="dialog">
-          <img src="./stevani.webp" width="440" height="480" alt="Stevani tersenyum dengan kepala sedikit miring" loading="lazy" decoding="async">
-        </button>
-        <button class="photo-card" type="button" aria-label="Perbesar foto 2 dari 3" aria-haspopup="dialog">
-          <img src="./stevani-2.webp" width="440" height="480" alt="Stevani menatap lurus ke kamera" loading="lazy" decoding="async">
-        </button>
-        <button class="photo-card" type="button" aria-label="Perbesar foto 3 dari 3" aria-haspopup="dialog">
-          <img src="./stevani-3.webp" width="440" height="480" alt="Stevani berpose dengan bibir mengerucut" loading="lazy" decoding="async">
-        </button>
+          <div class="photo-slide">
+            <button class="photo-card" type="button" aria-label="Perbesar foto 1 dari 3" aria-haspopup="dialog">
+              <img src="./stevani.webp" width="440" height="480" alt="Stevani tersenyum dengan kepala sedikit miring" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-card" type="button" aria-label="Perbesar foto 2 dari 3" aria-haspopup="dialog">
+              <img src="./stevani-2.webp" width="440" height="480" alt="Stevani menatap lurus ke kamera" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-card" type="button" aria-label="Perbesar foto 3 dari 3" aria-haspopup="dialog">
+              <img src="./stevani-3.webp" width="440" height="480" alt="Stevani berpose dengan bibir mengerucut" loading="lazy" decoding="async">
+            </button>
+          </div>
         </div>
+        <span id="photo-dots" class="photo-dots" aria-hidden="true"></span>
       </div>
     </div>
   </footer>
